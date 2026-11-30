@@ -1,7 +1,7 @@
 from sqlalchemy import create_engine, inspect, text
 from sqlalchemy.orm import DeclarativeBase , sessionmaker
 
-SQLALCHEMY_DATABASE_URL = "mysql+pymysql://ucvjxgyiN1QgBPs.root:afk1vyzicVb9Gj4D@gateway01.ap-southeast-1.prod.aws.tidbcloud.com:4000/test?ssl_verify_cert=true"
+SQLALCHEMY_DATABASE_URL = ""
 engine =create_engine(
     SQLALCHEMY_DATABASE_URL,
     pool_recycle=3600 ,# refreshes connection before mysql drop them
