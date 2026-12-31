@@ -184,7 +184,7 @@ export function Farm() {
           </div>
         ) : (
           <>
-            {error && !modalVisible && <div className="mb-6 w-full p-3 bg-red-100 text-red-600 border border-red-300 rounded-lg text-[15px]">{error}</div>}
+            {error && !modalVisible && <div className="mb-6 w-full border border-neutral-300 bg-neutral-50 p-3 text-[15px]">{error}</div>}
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {eggs.map((egg, index) => {
                 const card = cardsData[index];

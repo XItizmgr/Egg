@@ -1,7 +1,5 @@
 import { useEffect, useState } from "react";
-import editicon from "../assets/editicon.svg";
 import { apiFetch } from "../services/api";
-import spinnericon from "../assets/spinnericon.svg"
 import { useNavigate } from "react-router-dom";
 
 interface UserResponse {
@@ -97,38 +95,32 @@ export function Account() {
   return (
     <>
       <main className="pt-12 px-4 font-poppins flex justify-center min-h-screen">
-        <div className="w-full h-fit max-w-md py-6 px-9 border border-(--light-brown) rounded-xl">
+        <div className="w-full h-fit max-w-md border border-(--border-color) px-6 py-5">
           {error && !modalvisible && (
-            <div className="mb-4 w-full p-3 bg-red-100 text-red-600 border border-red-300 rounded-lg text-[15px]">
+            <div className="mb-4 w-full border border-neutral-300 bg-neutral-50 p-3 text-[15px]">
               {error}
             </div>
           )}
 
-          <div className="flex gap-6 content-center items-center mb-6">
+          <div className="mb-6 flex items-center gap-4">
             <div className="flex flex-col">
-              <span className="text-[25px] text-(--dark-brown) font-medium leading-none">
+              <span className="text-xl font-medium leading-none text-(--dark-brown)">
                 {user?.name || "Display name"}
               </span>
-              <span className="text-[14px] text-(--light-brown) mt-1">
+              <span className="mt-1 text-sm text-(--light-brown)">
                 @{user?.username}
               </span>
             </div>
-            <img
-              className="h-6 cursor-pointer hover:opacity-75 transition-opacity"
-              src={editicon}
-              onClick={(e) => {
-                e.preventDefault();
-                openEditModal("name");
-              }}
-              alt="Edit Name"
-            />
+            <button type="button" className="cursor-pointer border border-neutral-300 px-3 py-2 text-sm" onClick={() => openEditModal("name")}>
+              Edit
+            </button>
           </div>
 
           <div className="gap-3 flex-col flex">
             <button
               onClick={() => openEditModal("username")}
               type="button"
-              className="w-full text-[20px] bg-(--light-brown) text-(--bg-color) py-3 rounded-lg transition-all cursor-pointer active:scale-95"
+              className="w-full cursor-pointer bg-(--accent-color) py-3 text-base text-white"
             >
               change username
             </button>
@@ -136,7 +128,7 @@ export function Account() {
             <button
               onClick={() => openEditModal("email")}
               type="button"
-              className="w-full text-[20px] bg-(--light-brown) text-(--bg-color) py-3 rounded-lg transition-all cursor-pointer active:scale-95"
+              className="w-full cursor-pointer bg-(--accent-color) py-3 text-base text-white"
             >
               change email
             </button>
@@ -144,7 +136,7 @@ export function Account() {
             <button
               onClick={() => logout()}
               type="button"
-              className="w-full mt-4 text-[20px] border border-red-400 text-red-500 hover:bg-red-50 py-3 rounded-lg transition-all cursor-pointer active:scale-95"
+              className="mt-4 w-full cursor-pointer border border-neutral-400 py-3 text-base text-black"
             >
               Logout
             </button>
@@ -153,15 +145,15 @@ export function Account() {
       </main>
 
       {modalvisible && editingField && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm p-4 font-poppins">
-          <div className="w-full max-w-md p-8 rounded-xl bg-(--bg-color) border border-(--dark-brown) shadow-xl flex flex-col gap-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4 font-poppins">
+          <div className="flex w-full max-w-md flex-col gap-4 border border-(--border-color) bg-white p-6">
             
-            <h2 className="text-[25px] font-semibold text-(--dark-brown) capitalize">
+            <h2 className="text-xl font-semibold text-(--dark-brown) capitalize">
               Change {editingField}
             </h2>
             
             {error && (
-              <div className="w-full p-3 bg-red-100 text-red-600 border border-red-300 rounded-lg text-[15px]">
+              <div className="w-full border border-neutral-300 bg-neutral-50 p-3 text-[15px]">
                 {error}
               </div>
             )}
@@ -171,7 +163,7 @@ export function Account() {
               placeholder={`Enter new ${editingField}`}
               value={inputValue}
               onChange={(e) => setInputValue(e.target.value)}
-              className="w-full text-[17.5px] px-4 py-3 text-(--dark-brown) bg-(--bg-color) rounded-lg border border-(--light-brown)/80 focus:border-(--dark-brown) transition-all outline-none"
+              className="w-full border border-neutral-300 bg-white px-3 py-2 text-base text-black outline-none focus:border-(--accent-color)"
             />
             
             <div className="flex justify-center items-center gap-3 w-full text-(--bg-color) mt-2">
@@ -179,13 +171,9 @@ export function Account() {
                 disabled={modalLoading}
                 type="button"
                 onClick={submitUpdate}
-                className="w-full bg-(--accent-blue) py-3 rounded-lg transition-all cursor-pointer active:scale-95 disabled:opacity-70 disabled:cursor-not-allowed"
+                className="w-full cursor-pointer bg-(--accent-color) py-3 text-white disabled:cursor-not-allowed disabled:opacity-70"
               >
-                {!modalLoading? (
-                  "Save"
-                ): (
-                  <img src={spinnericon} className="h-7 mx-auto animate-spin" />
-                )}
+                {modalLoading ? "Loading..." : "Save"}
               </button>
               
               <button
@@ -194,7 +182,7 @@ export function Account() {
                   setModalVisible(false);
                   setError("");
                 }}
-                className="w-full border border-(--dark-brown) text-(--light-brown) hover:bg-(--light-brown) hover:text-(--bg-color) py-3 rounded-lg transition-all cursor-pointer active:scale-95"
+                className="w-full cursor-pointer border border-(--accent-color) py-3 text-(--accent-color)"
               >
                   Cancel
               </button>

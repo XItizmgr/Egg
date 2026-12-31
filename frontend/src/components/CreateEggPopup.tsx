@@ -1,4 +1,3 @@
-import spannericon from "../assets/spinnericon.svg";
 export interface CreateEggPopupProps {
   title: string;
   description: string;
@@ -30,45 +29,45 @@ export default function CreateEggPopup({
   setunlockdate,
 }: CreateEggPopupProps) {
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm p-4 font-poppins">
-      <div className="w-full max-w-md p-8 rounded-xl bg-(--bg-color) border border-(--dark-brown) shadow-xl flex flex-col gap-4">
-        <h2 className="text-[25px] font-semibold text-(--dark-brown)">Create New Egg</h2>
-        {error && <div className="w-full p-3 bg-red-100 text-red-600 border border-red-300 rounded-lg text-[15px]">{error}</div>}
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4 font-poppins">
+      <div className="w-full max-w-md border border-(--border-color) bg-white p-6 flex flex-col gap-4">
+        <h2 className="text-xl font-semibold text-(--dark-brown)">Create New Egg</h2>
+        {error && <div className="w-full border border-neutral-300 bg-neutral-50 p-3 text-[15px]">{error}</div>}
         <input
           type="text"
           placeholder="Title"
           value={title}
           onChange={(e) => settitle(e.target.value)}
-          className="w-full text-[17.5px] px-4 py-3 text-(--light-brown) bg-(--bg-color) rounded-lg border border-(--light-brown)/80 focus:border-(--dark-brown) transition-all outline-none"
+          className="w-full border border-neutral-300 bg-white px-3 py-2 text-base text-black outline-none focus:border-(--accent-color)"
         />
         <input
           type="text"
           placeholder="Description"
           value={description}
           onChange={(e) => setdescription(e.target.value)}
-          className="w-full text-[17.5px] px-4 py-3 text-(--light-brown) bg-(--bg-color) rounded-lg border border-(--light-brown)/80 focus:border-(--dark-brown) transition-all outline-none"
+          className="w-full border border-neutral-300 bg-white px-3 py-2 text-base text-black outline-none focus:border-(--accent-color)"
         />
         <input
           type="date"
           value={unlockDate}
           onChange={(e) => setunlockdate?.(e.target.value)}
-          className="w-full text-[17.5px] px-4 py-3 text-(--light-brown) bg-(--bg-color) rounded-lg border border-(--light-brown)/80 focus:border-(--dark-brown) transition-all outline-none"
+          className="w-full border border-neutral-300 bg-white px-3 py-2 text-base text-black outline-none focus:border-(--accent-color)"
         />
         <input
           type="text"
           placeholder="Memory"
           value={memory}
           onChange={(e) => setmemory(e.target.value)}
-          className="w-full text-[17.5px] px-4 py-3 text-(--light-brown) bg-(--bg-color) rounded-lg border border-(--light-brown)/80 focus:border-(--dark-brown) transition-all outline-none"
+          className="w-full border border-neutral-300 bg-white px-3 py-2 text-base text-black outline-none focus:border-(--accent-color)"
         />
         <div className="flex justify-center items-center gap-3 w-full text-(--bg-color)">
           <button
             disabled={isLoading}
             type="button"
             onClick={onSubmit}
-            className="w-full disabled:opacity-70 disabled:cursor-not-allowed disabled:active:scale-100 bg-(--accent-blue) py-3 rounded-lg transition-all cursor-pointer active:scale-95"
+            className="w-full cursor-pointer bg-(--accent-color) py-3 text-white disabled:cursor-not-allowed disabled:opacity-70"
           >
-            {isLoading ? <img src={spannericon} className="animate-spin h-7 mx-auto" alt="Loading" /> : <span>Create</span>}
+            {isLoading ? "Loading..." : <span>Create</span>}
           </button>
 
           <button
@@ -80,7 +79,7 @@ export default function CreateEggPopup({
               setmemory("");
               setunlockdate?.("");
             }}
-            className="w-full border border-(--dark-brown) text-(--light-brown) hover:bg-(--light-brown) hover:text-(--bg-color) py-3 rounded-lg transition-all cursor-pointer active:scale-95"
+            className="w-full cursor-pointer border border-(--accent-color) py-3 text-(--accent-color)"
           >
             Cancel
           </button>

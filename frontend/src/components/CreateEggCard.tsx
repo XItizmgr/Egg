@@ -4,10 +4,10 @@ export interface CreateEggCardProps {
 
 export default function CreateEggCard({onClick}:CreateEggCardProps){
     return(
-        <button onClick={onClick} className="border active:scale-95 transition-all font-poppins rounded-xl  w-full h-full bg-(--accent-blue) py-3 px-6  cursor-pointer">
-            <div className="flex gap-6 font-medium text-(--bg-color) w-full h-full items-center justify-center">
-                <span className="text-[28px]">Create new</span>
-                <span className="text-[28px]">+</span>
+        <button onClick={onClick} className="w-full border border-dashed border-(--accent-color) bg-(--surface-color) px-6 py-3 font-poppins font-medium text-(--accent-color) cursor-pointer">
+            <div className="flex h-full w-full items-center justify-center gap-3">
+                <span className="text-xl">Create new</span>
+                <span className="text-2xl">+</span>
             </div>
         </button>
     )

@@ -1,37 +1,46 @@
-@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap");
 @import "tailwindcss";
 
 @theme {
-  --accent-blue: #e87930;
-  --font-poppins: "Poppins", sans-serif;
-  --bg-color: #0a0909;
-  --secondary-bg-color: #211b1d;
-  --card-bg-color: #2a2224;
-  --text-color: #c8bdb3;
-  --highlight-text-color: #e4d7c8;
-  --main-heading-textBg: #e7d8c5;
-  --logo-color: #d97832;
-  --accent-color: #e3ccb7;
-  --blood-red: #7a252b;
-  --dark-red: #4a171c;
-  --ghost-purple: #65506f;
-  --dead-green: #596044;
-  --border-color: #403437;
-  --btn-bg-color: #6b3028;
-  --btn-hover-color: #8a3d2e;
-  --dark-brown: #0e0b0d;
-  --light-brown: #594a45;
-
-  --font-poppins: "Poppins", sans-serif;
+  --bg-color: #fcfbf7;
+  --accent-color: #58745b;
+  --accent-blue: #58745b;
+  --border-color: #deded5;
+  --dark-brown: #20231f;
+  --light-brown: #59615a;
+  --surface-color: #f1f4ec;
+  --secondary-bg-color: #f1f4ec;
+  --card-bg-color: #ffffff;
+  --text-color: #59615a;
+  --highlight-text-color: #20231f;
+  --main-heading-textBg: #20231f;
+  --logo-color: #58745b;
+  --blood-red: #9a4f4f;
+  --dark-red: #f8eded;
+  --dead-green: #58745b;
+  --btn-bg-color: #58745b;
+  --btn-hover-color: #466249;
+  --egg-color: #f1d98f;
+  --egg-line-color: #b89a55;
+  --font-poppins: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
 @layer base {
-  html {
+  *,
+  *::before,
+  *::after {
     box-sizing: border-box;
+    animation: none !important;
+    transition: none !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+    filter: none !important;
+    backdrop-filter: none !important;
   }
+
   body {
     margin: 0;
     min-height: 100vh;
     background-color: var(--bg-color);
+    color: var(--dark-brown);
   }
 }
