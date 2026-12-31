@@ -1,5 +1,3 @@
-import lockicon from '../assets/lock-icon.png'
-
 export interface EggCardProps {
   title: string;
   description: string;
@@ -10,17 +8,19 @@ export interface EggCardProps {
 
 export default function Eggcard({title, description, isLocked, onClick, unlockDate}: EggCardProps){
     return(
-        <div className="border font-poppins flex flex-col gap-3 rounded-xl hover:bg-(--border-color)/25 transition-colors border-(--dark-brown) py-4 pl-6 pr-3 cursor-pointer" onClick={onClick}>
+        <button
+            type="button"
+            aria-label={`${title}, ${description}, ${unlockDate}${isLocked ? ", locked" : ""}`}
+            className="w-full border border-(--border-color) border-l-2 border-l-(--accent-color) bg-white p-4 text-left font-poppins cursor-pointer"
+            onClick={onClick}
+        >
             <div className="flex flex-col">
-                <span className="text-[28px] text-(--dark-brown) font-medium">{title}</span>
-                <span className="text-[17.5px] text-(--light-brown) truncate ">{description}</span>
+                <span className="text-xl font-medium text-(--dark-brown)">{title}</span>
+                <span className="truncate text-sm text-(--light-brown)">{description}</span>
             </div>
             <div className="flex justify-between w-full content-center items-center">
-                <span className="text-[17.5px] text-center text-(--light-brown)">{unlockDate}</span>
-                <span>
-                    {isLocked && <img src={lockicon} className='h-8 w-8'/>}
-                </span>
+                <span className="mt-3 text-sm text-(--light-brown)">{unlockDate}</span>
             </div>
-        </div>
+        </button>
     )
 }

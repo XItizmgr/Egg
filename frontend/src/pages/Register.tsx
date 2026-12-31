@@ -1,7 +1,4 @@
 import { useEffect, useState } from "react";
-import eyeicon from "../assets/eyeicon.svg";
-import eyeslashicon from "../assets/eyeslashicon.svg";
-import spannericon from "../assets/spinnericon.svg";
 import { apiFetch } from "../services/api";
 import { useNavigate } from "react-router-dom";
 
@@ -62,38 +59,38 @@ export function Register() {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          name: displayname,
-          username,
-          email,
+          name: cleanDisplayName,
+          username: cleanUsername,
+          email: cleanEmail,
           password,
         }),
       });
       navigate("/login")
     } catch (e) {
-      setError("Please make sure your details are valid");
+      setError(e instanceof Error ? e.message : "Registration failed. Please try again.");
     } finally {
       setIsLoading(false);
     }
   }
 
   return (
-    <main className="font-poppins min-h-screen min-w-screen justify-center flex p-4 pt-8">
-      <div className="w-full h-fit max-w-md border-red-500 bg-(--accent-blue) border p-8 rounded-lg gap-3 flex flex-col">
-        <h2 className="text-[25px] font-semibold text-(--dark-brown)">Create your account</h2>
-        {error && <div className="w-full p-3 bg-red-100 text-red-600 border border-red-300 rounded-lg text-[15px]">{error}</div>}
+    <main className="flex min-h-screen w-full justify-center p-4 pt-8 font-poppins">
+      <div className="flex h-fit w-full max-w-md flex-col gap-3 border border-neutral-300 bg-white p-6">
+        <h2 className="text-xl font-semibold text-(--dark-brown)">Create your account</h2>
+        {error && <div className="w-full border border-neutral-300 bg-neutral-50 p-3 text-[15px]">{error}</div>}
         <input
           type="email"
           placeholder="email"
           value={email}
           onChange={(e) => setemail(e.target.value)}
-          className="w-full text-[17.5px] px-4 py-3  text-(--dark-brown) bg-(--accent-color) rounded-lg border border-(--light-brown)/80 focus:border-(--dark-brown) transition-all outline-none"
+          className="w-full border border-neutral-300 bg-white px-3 py-2 text-base text-black outline-none focus:border-(--accent-color)"
         />
         <input
           type="text"
           placeholder="display name"
           value={displayname}
           onChange={(e) => setdisplayname(e.target.value)}
-          className="w-full text-[17.5px] px-4 py-3 text-(--dark-brown) bg-(--accent-color) rounded-lg border border-(--light-brown)/80 focus:border-(--dark-brown) transition-all outline-none"
+          className="w-full border border-neutral-300 bg-white px-3 py-2 text-base text-black outline-none focus:border-(--accent-color)"
         />
 
         <input
@@ -101,7 +98,7 @@ export function Register() {
           placeholder="username"
           value={username}
           onChange={(e) => setusername(e.target.value)}
-          className="w-full text-[17.5px] px-4 py-3 text-(--dark-brown) bg-(--accent-color) rounded-lg border border-(--light-brown)/80 focus:border-(--dark-brown) transition-all outline-none"
+          className="w-full border border-neutral-300 bg-white px-3 py-2 text-base text-black outline-none focus:border-(--accent-color)"
         />
         <div className="flex gap-2 items-center">
           <input
@@ -109,16 +106,15 @@ export function Register() {
             placeholder="password"
             value={password}
             onChange={(e) => setpassword(e.target.value)}
-            className="w-full text-[17.5px] px-4 py-3 text-(--dark-brown) bg-(--accent-color) rounded-lg border border-(--light-brown)/80 focus:border-(--dark-brown) transition-all outline-none"
+            className="w-full border border-neutral-300 bg-white px-3 py-2 text-base text-black outline-none focus:border-(--accent-color)"
           />
           <button
-            className="cursor-pointer p-1 transition-all flex items-center justify-center"
-            onClick={(e) => {
-              e.preventDefault();
-              showPassword == true ? setShowPassword(false) : setShowPassword(true);
-            }}
+            type="button"
+            className="cursor-pointer border border-neutral-300 px-3 py-2 text-sm"
+            aria-label={showPassword ? "Hide password" : "Show password"}
+            onClick={() => setShowPassword((shown) => !shown)}
           >
-            {showPassword ? <img className="h-8" src={eyeicon} /> : <img className="h-8" src={eyeslashicon} />}
+            {showPassword ? "Hide" : "Show"}
           </button>
         </div>
         <div className="flex justify-center items-center gap-3 w-full text-(--bg-color)">
@@ -126,11 +122,11 @@ export function Register() {
             disabled={isLoading}
             type="button"
             onClick={() => handleRegister()}
-            className="w-full h-full disabled:opacity-70 disabled:cursor-not-allowed disabled:active:scale-100 text-[20px] font-medium bg-(--btn-bg-color) text-white py-3 rounded-lg transition-all cursor-pointer active:scale-95"
+            className="w-full cursor-pointer bg-(--accent-color) py-3 text-base font-medium text-white disabled:cursor-not-allowed disabled:opacity-70"
           >
-            {isLoading ? <img src={spannericon} className="animate-spin h-7 mx-auto" /> : <span>Register</span>}
+            {isLoading ? <span>Loading...</span> : <span>Register</span>}
           </button>
-          <a type="button" href={"/login"} className="w-full text-center text-[20px] text-(--dark-brown) py-3  transition-all cursor-pointer border border-dotted border-(--dark-red) rounded-2xl">
+          <a href={"/login"} className="w-full cursor-pointer py-3 text-center text-base text-(--dark-brown)">
             Login
           </a>
         </div>

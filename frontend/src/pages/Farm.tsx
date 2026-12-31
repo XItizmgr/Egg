@@ -51,9 +51,9 @@ export function Farm() {
       setPageLoading(true);
       seterror("");
 
-      const user: UserResponse = await apiFetch("/api/users/me");
+      const user = await apiFetch<UserResponse>("/api/users/me");
 
-      const userEggs: EggResponse[] = await apiFetch(`/api/eggs/user/${user.id}`);
+      const userEggs = await apiFetch<EggResponse[]>(`/api/eggs/user/${user.id}`);
 
       setEggs(userEggs);
     } catch (e) {
@@ -127,8 +127,8 @@ export function Farm() {
       seterror("");
       setmodalIsLoading(true);
       const localDate = new Date(`${modalUnlockDate}T00:00:00`);
-      const user: UserResponse = await apiFetch("/api/users/me");
-      const newEgg: EggResponse = await apiFetch("/api/eggs", {
+      const user = await apiFetch<UserResponse>("/api/users/me");
+      const newEgg = await apiFetch<EggResponse>("/api/eggs", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -184,7 +184,7 @@ export function Farm() {
           </div>
         ) : (
           <>
-            {error && !modalVisible && <div className="mb-6 w-full p-3 bg-red-100 text-red-600 border border-red-300 rounded-lg text-[15px]">{error}</div>}
+            {error && !modalVisible && <div className="mb-6 w-full border border-neutral-300 bg-neutral-50 p-3 text-[15px]">{error}</div>}
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {eggs.map((egg, index) => {
                 const card = cardsData[index];
