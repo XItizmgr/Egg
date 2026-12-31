@@ -32,7 +32,7 @@ export function Account() {
 
   async function fetchUser() {
     try {
-      const data = await apiFetch("/api/users/me");
+      const data = await apiFetch<UserResponse>("/api/users/me");
       setUser(data);
     } catch (err) {
       localStorage.removeItem("access_token");
@@ -60,7 +60,7 @@ export function Account() {
     try {
       setError("");
       setModalLoading(true)
-      const updatedUser = await apiFetch("/api/users/me", {
+      const updatedUser = await apiFetch<UserResponse>("/api/users/me", {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ [editingField]: inputValue.trim() }),

@@ -59,15 +59,15 @@ export function Register() {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          name: displayname,
-          username,
-          email,
+          name: cleanDisplayName,
+          username: cleanUsername,
+          email: cleanEmail,
           password,
         }),
       });
       navigate("/login")
     } catch (e) {
-      setError("Please make sure your details are valid");
+      setError(e instanceof Error ? e.message : "Registration failed. Please try again.");
     } finally {
       setIsLoading(false);
     }
@@ -112,10 +112,7 @@ export function Register() {
             type="button"
             className="cursor-pointer border border-neutral-300 px-3 py-2 text-sm"
             aria-label={showPassword ? "Hide password" : "Show password"}
-            onClick={(e) => {
-              e.preventDefault();
-              showPassword == true ? setShowPassword(false) : setShowPassword(true);
-            }}
+            onClick={() => setShowPassword((shown) => !shown)}
           >
             {showPassword ? "Hide" : "Show"}
           </button>

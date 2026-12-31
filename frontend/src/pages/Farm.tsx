@@ -51,9 +51,9 @@ export function Farm() {
       setPageLoading(true);
       seterror("");
 
-      const user: UserResponse = await apiFetch("/api/users/me");
+      const user = await apiFetch<UserResponse>("/api/users/me");
 
-      const userEggs: EggResponse[] = await apiFetch(`/api/eggs/user/${user.id}`);
+      const userEggs = await apiFetch<EggResponse[]>(`/api/eggs/user/${user.id}`);
 
       setEggs(userEggs);
     } catch (e) {
@@ -127,8 +127,8 @@ export function Farm() {
       seterror("");
       setmodalIsLoading(true);
       const localDate = new Date(`${modalUnlockDate}T00:00:00`);
-      const user: UserResponse = await apiFetch("/api/users/me");
-      const newEgg: EggResponse = await apiFetch("/api/eggs", {
+      const user = await apiFetch<UserResponse>("/api/users/me");
+      const newEgg = await apiFetch<EggResponse>("/api/eggs", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

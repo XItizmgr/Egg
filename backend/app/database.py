@@ -1,12 +1,26 @@
+import os
+
 from sqlalchemy import create_engine, inspect, text
 from sqlalchemy.orm import DeclarativeBase , sessionmaker
 
-SQLALCHEMY_DATABASE_URL = ""
-engine =create_engine(
-    SQLALCHEMY_DATABASE_URL,
-    pool_recycle=3600 ,# refreshes connection before mysql drop them
-    pool_pre_ping=True #chcks connection condition before executing
-)
+SQLALCHEMY_DATABASE_URL = os.getenv("DATABASE_URL") or os.getenv("MYSQL_URL")
+if not SQLALCHEMY_DATABASE_URL:
+    if os.getenv("RAILWAY_ENVIRONMENT"):
+        raise RuntimeError("Set DATABASE_URL or MYSQL_URL in the Railway environment.")
+    SQLALCHEMY_DATABASE_URL = "sqlite:///./egg.db"
+elif SQLALCHEMY_DATABASE_URL.startswith("mysql://"):
+    SQLALCHEMY_DATABASE_URL = SQLALCHEMY_DATABASE_URL.replace(
+        "mysql://", "mysql+pymysql://", 1
+    )
+
+engine_options = {
+    "pool_recycle": 3600,
+    "pool_pre_ping": True,
+}
+if SQLALCHEMY_DATABASE_URL.startswith("sqlite"):
+    engine_options["connect_args"] = {"check_same_thread": False}
+
+engine = create_engine(SQLALCHEMY_DATABASE_URL, **engine_options)
 
 SessionLocal =sessionmaker(autocommit= False, autoflush=False, bind=engine) #produces sessions
 
@@ -32,5 +46,3 @@ def get_db():
     finally:
         db.close()
  
-
-

@@ -2,7 +2,11 @@
 RESTful api backend for **memory egg**, a digital time capsule where users seal memories or messages into virtual eggs that cannot be opened until a designated unlock date
 
 ## live at
-**Interactive Swagger Docs:** [https://egg-production-289d.up.railway.app/docs](https://egg-production-289d.up.railway.app/docs)
+The API is hosted separately from the frontend. Configure `DATABASE_URL` (or Railway's `MYSQL_URL`) in the backend host and `VITE_API_URL` in the frontend deployment with the backend's current public URL.
+
+For local development, the backend uses `sqlite:///./egg.db` if no database URL is set. Railway deployments must set a database URL; the service will fail at startup if one is missing rather than silently using an ephemeral local database.
+
+**Interactive Swagger Docs:** Open `/docs` on the current backend URL.
 ## TECH STACK
 fastAPI
 SQLALchemy 2.0 & SQLite/MySQL

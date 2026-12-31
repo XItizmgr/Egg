@@ -58,8 +58,8 @@ export function EggDetails() {
         setPageLoading(true);
         setError("");
 
-        const user: UserResponse = await apiFetch("/api/users/me");
-        const allEggs: EggResponse[] = await apiFetch(`/api/eggs/user/${user.id}`);
+        const user = await apiFetch<UserResponse>("/api/users/me");
+        const allEggs = await apiFetch<EggResponse[]>(`/api/eggs/user/${user.id}`);
         const currentEgg = allEggs.find((eggItem) => eggItem.id === Number(id));
 
         if (!currentEgg) {
@@ -121,7 +121,7 @@ export function EggDetails() {
       try {
         setError("");
 
-        const data: MemoryResponse[] = await apiFetch(`/api/eggs/${id}/memories`);
+        const data = await apiFetch<MemoryResponse[]>(`/api/eggs/${id}/memories`);
 
         if (data.length > 0) {
           setMemory(data[0]);
