@@ -6,7 +6,7 @@ The API is hosted separately from the frontend. Configure `DATABASE_URL` (or Rai
 
 For local development, the backend uses `sqlite:///./egg.db` if no database URL is set. Railway deployments must set a database URL; the service will fail at startup if one is missing rather than silently using an ephemeral local database.
 
-**Interactive Swagger Docs:** Open `/docs` on the current backend URL.
+**Interactive Swagger Docs:** [https://egg-drab.vercel.app/docs](https://egg-drab.vercel.app/docs)
 ## TECH STACK
 fastAPI
 SQLALchemy 2.0 & SQLite/MySQL

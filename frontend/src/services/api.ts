@@ -1,6 +1,6 @@
 const API =
   import.meta.env.VITE_API_URL?.replace(/\/+$/, "") ||
-  (import.meta.env.DEV ? "http://127.0.0.1:8000" : "");
+  (import.meta.env.DEV ? "http://127.0.0.1:8000" : "https://egg-drab.vercel.app");
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === "object" && value !== null;
